@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Love 2026</title>
+
+<style>
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family: Tahoma, sans-serif;
+    background: linear-gradient(180deg,#8b0000,#ff4d4d);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    overflow-y:auto;
+}
+
+/* ❄️ تلج + ❤️ قلوب */
+.snow, .heart{
+    position:fixed;
+    top:-20px;
+    animation: fall linear infinite;
+    z-index:1;
+    pointer-events:none;
+}
+.snow{ color:white; }
+.heart{ color:#ffb3c7; }
+
+@keyframes fall{
+    to{ transform: translateY(110vh); }
+}
+
+.card{
+    width:360px;
+    background:#fff;
+    color:#8b0000;
+    border-radius:22px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+    display:none;
+    position:relative;
+    z-index:2;
+    animation: fade .6s ease;
+    margin:20px 0;
+
+    max-height:90vh;
+    overflow-y:auto;
+}
+
+.card.active{ display:block; }
+
+@keyframes fade{
+    from{ opacity:0; transform:scale(.9); }
+    to{ opacity:1; transform:scale(1); }
+}
+
+h1,h2{ margin:10px 0; }
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:25px;
+    border:1px solid #ddd;
+    text-align:center;
+    font-size:16px;
+    margin-top:10px;
+}
+
+button{
+    margin-top:15px;
+    padding:12px;
+    width:100%;
+    border:none;
+    border-radius:30px;
+    background:#b30000;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.emoji{ font-size:28px; margin:15px 0; }
+
+p{
+    line-height:2;
+    font-size:15px;
+}
+
+/* ✨ Glow للكتابة */
+#loveText span{
+    animation: glow .8s infinite alternate;
+}
+@keyframes glow{
+    from{ text-shadow:0 0 5px #ffb3b3; }
+    to{ text-shadow:0 0 15px #ff0000; }
+}
+
+img, video{
+    width:100%;
+    border-radius:15px;
+    margin-top:12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1️⃣ صفحة الباسورد -->
+<div class="card active" id="page1">
+    <h2>2026</h2>
+    <div class="emoji">🎄</div>
+    <h1>Christmas</h1>
+    <p>دخلي الباسورد يهانم 😌</p>
+    <input type="password" id="pass" placeholder="Password">
+    <button onclick="checkPass()">🔒 Unlock</button>
+</div>
+
+<!-- 2️⃣ صفحة الرسالة -->
+<div class="card" id="page2">
+    <div class="emoji">💌</div>
+    <h2>احم احم 😂♥️</h2>
+
+    <p id="loveText"></p>
+
+    <button onclick="goToMemories()">✨ Start Journey</button>
+</div>
+
+<!-- 3️⃣ صفحة الذكريات -->
+<div class="card" id="page3">
+    <div class="emoji">♥️♥️♥️🌚✨</div>
+    <h2>Our Beautiful Memories</h2>
+
+    <!-- 🎥 فيديوهات -->
+    <video controls autoplay loop muted playsinline>
+        <source src="https://res.cloudinary.com/dkbfa0jbl/video/upload/v1765902788/85d286a7144cba29b756ab9a5471c216_hdgaxm.mp4" type="video/mp4">
+    </video>
+
+    <video controls autoplay loop muted playsinline>
+        <source src="https://res.cloudinary.com/dkbfa0jbl/video/upload/v1765903142/VID-20251027-WA0211_vkcjc0.mp4" type="video/mp4">
+    </video>
+
+    <!-- 🖼️ صورة -->
+    <img src="https://res.cloudinary.com/dkbfa0jbl/image/upload/v1765904575/IMG-20251216-WA0111_rw8pts.jpg" alt="memory">
+
+    <p>Every year, you are the love of my soul 💕
+    </p>
+
+    <button onclick="restart()">🎁 Restart Journey</button>
+</div>
+
+<!-- 🔊 موسيقى -->
+<audio id="bgMusic" loop>
+    <source src="https://res.cloudinary.com/dkbfa0jbl/video/upload/v1765901905/music11111_khive3.wav">
+</audio>
+
+<!-- 🔊 صوت الكتابة -->
+<audio id="typeSound">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-fast-typing-on-keyboard-1386.mp3">
+</audio>
+
+<script>
+/* ✍️ كتابة تدريجية */
+const fullText = `احلي حد هيدخل معايا السنه الجديده 😍
+ربنا يخليكي ليا وميحرمنيش منك 🫶🏻
+ويارب تكون سنه حلوه علينا ♥️
+ونفضل دايمًا مع بعض 🫂
+
+بعشقك ✨`;
+
+let i = 0;
+
+function typeText(){
+    if(i < fullText.length){
+        let char = fullText[i] === "\n"
+            ? "<br>"
+            : `<span>${fullText[i]}</span>`;
+        loveText.innerHTML += char;
+        typeSound.currentTime = 0;
+        typeSound.play();
+        i++;
+        setTimeout(typeText, 60);
+    }
+}
+
+function goToPage2(){
+    page1.classList.remove("active");
+    page2.classList.add("active");
+    loveText.innerHTML = "";
+    i = 0;
+    typeText();
+}
+
+/* 🔐 باسورد */
+function checkPass(){
+    if(pass.value === "i love you for ever"){
+        goToPage2();
+        bgMusic.play();
+    }else{
+        alert("الباسورد غلط ❌");
+    }
+}
+
+function goToMemories(){
+    page2.classList.remove("active");
+    page3.classList.add("active");
+}
+
+function restart(){
+    page3.classList.remove("active");
+    page1.classList.add("active");
+}
+
+/* ❄️ تلج + ❤️ قلوب */
+setInterval(()=>{
+    let el = document.createElement("div");
+    el.className = Math.random() > 0.5 ? "snow" : "heart";
+    el.innerHTML = el.className === "snow" ? "❄️" : "❤️";
+    el.style.left = Math.random()*100 + "vw";
+    el.style.fontSize = 12 + Math.random()*18 + "px";
+    el.style.animationDuration = 3 + Math.random()*5 + "s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),8000);
+},250);
+</script>
+
+</body>
+</html>
